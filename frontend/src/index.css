@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emerald-deep: #123C32;
+  --color-forest-dark: #0B2923;
+  --color-midnight-green: #102F2A;
+  --color-gold: #C5A15A;
+  --color-gold-muted: #A88A4A;
+  --color-ivory: #F4F0E6;
+  --color-sage: #A5B5A4;
+  --color-charcoal: #202722;
+}
+
+body {
+  background-color: var(--color-forest-dark);
+  color: var(--color-ivory);
+}
