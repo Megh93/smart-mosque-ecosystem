@@ -1,10 +1,23 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import AppLayout from './layouts/AppLayout'
+import ProtectedRoute from './routes/ProtectedRoute'
+import Dashboard from './pages/Dashboard'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import RegisterMosque from './pages/RegisterMosque'
+
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-forest-dark">
-      <div className="rounded-2xl bg-emerald-deep p-8 border border-gold/40">
-        <h1 className="text-3xl font-semibold text-gold">Smart Mosque Ecosystem</h1>
-        <p className="mt-2 text-ivory/80">Setup complete ✔</p>
-      </div>
-    </div>
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="mosques/new" element={<RegisterMosque />} />
+        </Route>
+      </Route>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
