@@ -9,3 +9,5 @@ pyjwt
 argon2-cffi
 pytest
 httpx
+python-dotenv
+tzdata

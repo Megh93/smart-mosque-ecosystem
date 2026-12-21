@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import app.models  # noqa: F401  (registers all models)
 from app.core.config import settings
-from app.routers import auth, mosques
+from app.routers import auth, mosques, prayer
 
 app = FastAPI(title="Smart Mosque Ecosystem API", version="0.1.0")
 
@@ -17,6 +17,7 @@ app.add_middleware(
 
 app.include_router(auth.router)
 app.include_router(mosques.router)
+app.include_router(prayer.router)
 
 
 @app.get("/api/health")

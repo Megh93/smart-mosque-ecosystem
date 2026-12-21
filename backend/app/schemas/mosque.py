@@ -1,5 +1,6 @@
 import uuid
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -26,6 +27,8 @@ class MosqueUpdate(BaseModel):
     longitude: float | None = Field(default=None, ge=-180, le=180)
     timezone: str | None = Field(default=None, max_length=60)
     contact_phone: str | None = Field(default=None, max_length=30)
+    calculation_method: Literal["karachi", "mwl", "isna", "egypt", "makkah"] | None = None
+    asr_school: Literal["hanafi", "shafii"] | None = None
 
 
 class MosqueOut(BaseModel):
@@ -41,6 +44,8 @@ class MosqueOut(BaseModel):
     longitude: float | None
     timezone: str
     contact_phone: str | None
+    calculation_method: str
+    asr_school: str
     status: MosqueStatus
     is_demo: bool
     created_at: datetime

@@ -50,6 +50,8 @@ class Mosque(Base):
         ENUM(MosqueStatus, name="mosque_status", create_type=False),
         server_default=text("'pending'"),
     )
+    calculation_method: Mapped[str] = mapped_column(Text, server_default=text("'karachi'"))
+    asr_school: Mapped[str] = mapped_column(Text, server_default=text("'hanafi'"))
     is_demo: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=text("now()")
