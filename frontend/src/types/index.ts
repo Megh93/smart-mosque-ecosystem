@@ -21,3 +21,24 @@ export interface MyMosque {
   role: 'mosque_admin' | 'imam' | 'treasurer' | 'volunteer' | 'general_user'
   status: 'pending' | 'active' | 'suspended'
 }
+
+export interface PrayerEntry {
+  prayer: string
+  adhan_time: string
+  iqamah_time: string | null
+}
+
+export interface NextPrayer extends PrayerEntry {
+  seconds_remaining: number
+}
+
+export interface DayTimes {
+  date: string
+  timezone: string
+  calculation_method: string
+  asr_school: string
+  sunrise: string
+  prayers: PrayerEntry[]
+  next_prayer: NextPrayer | null
+  note: string
+}
