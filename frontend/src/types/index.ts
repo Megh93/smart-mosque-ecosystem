@@ -44,3 +44,23 @@ export interface DayTimes {
   next_prayer: NextPrayer | null
   note: string
 }
+
+export interface ActivityItem {
+  id: number
+  action: string
+  description: string
+  actor_name: string | null
+  created_at: string
+}
+
+export interface DashboardData {
+  mosque_name: string
+  mosque_status: string
+  members: {
+    total_active: number
+    pending: number
+    suspended: number
+    by_role: Record<string, number>
+  }
+  recent_activity: ActivityItem[]
+}
