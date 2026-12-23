@@ -44,6 +44,7 @@ class DayTimesOut(BaseModel):
     timezone: str
     calculation_method: str
     asr_school: str
+    adjustments: dict[str, int]
     sunrise: datetime
     prayers: list[PrayerEntry]
     next_prayer: NextPrayer | None

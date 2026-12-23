@@ -42,3 +42,21 @@ def test_unknown_method_rejected():
 def test_extreme_latitude_raises():
     with pytest.raises(ValueError):
         compute_day(date(2026, 6, 21), 69.6, 18.9, ZoneInfo("Europe/Oslo"), "karachi", "hanafi")
+
+
+def test_adjustments_shift_only_named_prayers():
+    from app.services.prayer_times import apply_adjustments
+
+    base = compute_day(date(2026, 12, 21), *DHAKA, TZ, "karachi", "hanafi")
+    adj = apply_adjustments(base, {"fajr": 2, "isha": -1})
+    assert (adj.fajr - base.fajr).total_seconds() == 120
+    assert (adj.isha - base.isha).total_seconds() == -60
+    assert adj.dhuhr == base.dhuhr and adj.sunrise == base.sunrise
+
+
+def test_no_adjustments_returns_same_times():
+    from app.services.prayer_times import apply_adjustments
+
+    base = compute_day(date(2026, 12, 21), *DHAKA, TZ, "karachi", "hanafi")
+    assert apply_adjustments(base, {}) == base
+    assert apply_adjustments(base, None) == base

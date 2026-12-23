@@ -17,7 +17,7 @@ from app.schemas.prayer import (
     PrayerScheduleIn,
 )
 from app.services.audit import log_action
-from app.services.prayer_times import compute_day
+from app.services.prayer_times import apply_adjustments, compute_day
 
 router = APIRouter(prefix="/api/mosques/{mosque_id}", tags=["prayer"])
 
@@ -47,13 +47,16 @@ def _entries(
             "Set the mosque latitude and longitude first (PATCH /api/mosques/{id})",
         )
     try:
-        times = compute_day(
-            d,
-            float(mosque.latitude),
-            float(mosque.longitude),
-            tz,
-            mosque.calculation_method,
-            mosque.asr_school,
+        times = apply_adjustments(
+            compute_day(
+                d,
+                float(mosque.latitude),
+                float(mosque.longitude),
+                tz,
+                mosque.calculation_method,
+                mosque.asr_school,
+            ),
+            mosque.time_adjustments,
         )
     except ValueError as e:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(e))
@@ -105,6 +108,7 @@ def prayer_times(
         timezone=mosque.timezone,
         calculation_method=mosque.calculation_method,
         asr_school=mosque.asr_school,
+        adjustments=mosque.time_adjustments or {},
         sunrise=sunrise,
         prayers=entries,
         next_prayer=next_prayer,

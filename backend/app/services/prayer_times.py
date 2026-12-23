@@ -135,3 +135,18 @@ def compute_day(
         maghrib=to_dt(res["sunset"]),
         isha=to_dt(res["isha"]),
     )
+
+
+ADJUSTABLE = ("fajr", "dhuhr", "asr", "maghrib", "isha")
+
+
+def apply_adjustments(times: DayTimes, adjustments: dict[str, int] | None) -> DayTimes:
+    """Shift each prayer by the mosque's own +/- minutes (to match a local timetable)."""
+    if not adjustments:
+        return times
+    values = {name: getattr(times, name) for name in ("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha")}
+    for name in ADJUSTABLE:
+        minutes = int(adjustments.get(name, 0))
+        if minutes:
+            values[name] = values[name] + timedelta(minutes=minutes)
+    return DayTimes(**values)
