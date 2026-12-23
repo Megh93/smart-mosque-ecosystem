@@ -184,7 +184,7 @@ export default function PrayerPanel({ mosque, role }: { mosque: MyMosque['mosque
           to={`/mosques/${mosque.id}/iqamah`}
           className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
         >
-          Edit iqamah times
+          Prayer settings
         </Link>
       )}
 

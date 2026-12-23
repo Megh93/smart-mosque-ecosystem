@@ -14,6 +14,7 @@ export interface Mosque {
   city: string | null
   country: string | null
   status: 'pending' | 'verified' | 'suspended'
+  time_adjustments?: Record<string, number>
 }
 
 export interface MyMosque {
@@ -37,6 +38,7 @@ export interface DayTimes {
   timezone: string
   calculation_method: string
   asr_school: string
+  adjustments: Record<string, number>
   sunrise: string
   prayers: PrayerEntry[]
   next_prayer: NextPrayer | null
