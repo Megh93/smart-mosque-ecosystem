@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CloudSun, MapPin, MoonStar, Sun, Sunrise, Sunset, type LucideIcon } from 'lucide-react'
 import { ApiError, api } from '../services/api'
 import type { DayTimes, MyMosque, PrayerEntry } from '../types'
@@ -177,6 +178,15 @@ export default function PrayerPanel({ mosque, role }: { mosque: MyMosque['mosque
           )
         })}
       </div>
+
+      {(role === 'mosque_admin' || role === 'imam') && (
+        <Link
+          to={`/mosques/${mosque.id}/iqamah`}
+          className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
+        >
+          Edit iqamah times
+        </Link>
+      )}
 
       <p className="text-xs text-sage/70">
         Sunrise {clock(data.sunrise, tz)} · {data.calculation_method} / {data.asr_school}. {data.note}
