@@ -52,6 +52,7 @@ class Mosque(Base):
     )
     calculation_method: Mapped[str] = mapped_column(Text, server_default=text("'karachi'"))
     asr_school: Mapped[str] = mapped_column(Text, server_default=text("'hanafi'"))
+    currency: Mapped[str] = mapped_column(Text, server_default=text("'BDT'"))
     time_adjustments: Mapped[dict] = mapped_column(
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
     )

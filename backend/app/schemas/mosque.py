@@ -50,6 +50,7 @@ class MosqueOut(BaseModel):
     calculation_method: str
     asr_school: str
     time_adjustments: dict[str, int]
+    currency: str
     status: MosqueStatus
     is_demo: bool
     created_at: datetime

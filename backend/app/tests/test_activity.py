@@ -23,3 +23,10 @@ def test_iqamah():
 
 def test_unknown_action_falls_back():
     assert describe("member.role_changed", None) == "Member role changed"
+
+
+def test_finance_actions():
+    assert describe("donation.recorded", {"receipt_no": "RCP-2026-000001"}) == "Recorded donation RCP-2026-000001"
+    assert describe("donation.voided", {"receipt_no": "RCP-2026-000001"}) == "Voided donation RCP-2026-000001"
+    assert describe("campaign.created", {"title": "Roof repair"}) == "Created campaign: Roof repair"
+    assert describe("expense.recorded", {"category": "utilities"}) == "Recorded an expense (utilities)"
