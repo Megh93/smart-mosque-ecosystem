@@ -179,14 +179,24 @@ export default function PrayerPanel({ mosque, role }: { mosque: MyMosque['mosque
         })}
       </div>
 
-      {(role === 'mosque_admin' || role === 'imam') && (
+      {(role === 'mosque_admin' || role === 'imam' || role === 'treasurer') && (
         <div className="flex flex-wrap gap-3">
-          <Link
-            to={`/mosques/${mosque.id}/iqamah`}
-            className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
-          >
-            Prayer settings
-          </Link>
+          {(role === 'mosque_admin' || role === 'imam') && (
+            <Link
+              to={`/mosques/${mosque.id}/iqamah`}
+              className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
+            >
+              Prayer settings
+            </Link>
+          )}
+          {(role === 'mosque_admin' || role === 'treasurer') && (
+            <Link
+              to={`/mosques/${mosque.id}/finance`}
+              className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
+            >
+              Finance
+            </Link>
+          )}
           {role === 'mosque_admin' && (
             <Link
               to={`/mosques/${mosque.id}/members`}

@@ -85,3 +85,60 @@ export interface Member {
   status: 'pending' | 'active' | 'suspended'
   joined_at: string
 }
+
+export interface Campaign {
+  id: string
+  title: string
+  description: string | null
+  target_amount: string | null
+  start_date: string | null
+  end_date: string | null
+  status: 'draft' | 'active' | 'closed'
+  raised: string
+  percent: number | null
+}
+
+export interface Totals {
+  income: string
+  expenses: string
+  balance: string
+}
+
+export interface FinanceSummary {
+  currency: string
+  all_time: Totals
+  this_month: Totals
+  by_fund: { fund: string; income: string; expenses: string; balance: string }[]
+  expense_by_category: { category: string; total: string }[]
+  monthly: (Totals & { month: string })[]
+}
+
+export interface Donation {
+  id: string
+  receipt_no: string
+  donor_name: string | null
+  is_anonymous: boolean
+  category: string
+  amount: string
+  method: string
+  reference: string | null
+  status: string
+  donated_at: string
+  campaign_id: string | null
+  notes: string | null
+  voided_at: string | null
+  void_reason: string | null
+}
+
+export interface Expense {
+  id: string
+  category: string
+  fund: string
+  amount: string
+  description: string
+  payee: string | null
+  reference: string | null
+  spent_at: string
+  voided_at: string | null
+  void_reason: string | null
+}
