@@ -189,6 +189,14 @@ export default function PrayerPanel({ mosque, role }: { mosque: MyMosque['mosque
           </Link>
           {role === 'mosque_admin' && (
             <Link
+              to={`/mosques/${mosque.id}/members`}
+              className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
+            >
+              Members
+            </Link>
+          )}
+          {role === 'mosque_admin' && (
+            <Link
               to={`/mosques/${mosque.id}/admin`}
               className="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2 text-sm font-semibold text-forest-dark transition hover:bg-gold-muted"
             >

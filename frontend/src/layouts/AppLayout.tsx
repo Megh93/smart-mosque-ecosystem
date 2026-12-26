@@ -1,9 +1,10 @@
-import { LayoutDashboard, LogOut, Moon, PlusCircle } from 'lucide-react'
+import { LayoutDashboard, LogOut, Moon, PlusCircle, Search } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const items = [
   { to: '/', label: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/mosques/find', label: 'Find mosque', icon: Search, end: false },
   { to: '/mosques/new', label: 'Add mosque', icon: PlusCircle, end: false },
 ]
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { MapPin, Plus } from 'lucide-react'
+import { MapPin, Plus, Search } from 'lucide-react'
 import PrayerPanel from '../components/PrayerPanel'
 import { ErrorBox } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
@@ -19,7 +19,8 @@ export default function Dashboard() {
       .catch((e) => setError(e instanceof Error ? e.message : 'Failed to load'))
   }, [])
 
-  const selected = items?.find((i) => i.mosque.id === selectedId) ?? items?.[0]
+  const selected =
+    items?.find((i) => i.mosque.id === selectedId) ?? items?.find((i) => i.status === 'active') ?? items?.[0]
 
   return (
     <div>
@@ -37,7 +38,26 @@ export default function Dashboard() {
 
         {items === null && !error && <div className="h-72 animate-pulse rounded-2xl bg-emerald-deep" />}
 
-        {selected && <PrayerPanel key={selected.mosque.id} mosque={selected.mosque} role={selected.role} />}
+        {selected?.status === 'active' && (
+          <PrayerPanel key={selected.mosque.id} mosque={selected.mosque} role={selected.role} />
+        )}
+        {selected?.status === 'pending' && (
+          <div className="rounded-2xl border border-gold/25 bg-emerald-deep p-6">
+            <h2 className="font-display text-xl text-gold">Waiting for approval</h2>
+            <p className="mt-2 text-sm text-sage">
+              Your request to join {selected.mosque.name} has been sent. You will see prayer times and mosque
+              updates here as soon as an administrator approves it.
+            </p>
+          </div>
+        )}
+        {selected?.status === 'suspended' && (
+          <div className="rounded-2xl border border-red-400/30 bg-red-950/30 p-6">
+            <h2 className="font-display text-xl text-red-200">Membership suspended</h2>
+            <p className="mt-2 text-sm text-red-100/80">
+              Your membership of {selected.mosque.name} is suspended. Please contact the mosque administrator.
+            </p>
+          </div>
+        )}
 
         {items?.length === 0 && (
           <div className="rounded-2xl border border-dashed border-gold/30 bg-emerald-deep/60 p-8 text-center">
@@ -45,15 +65,23 @@ export default function Dashboard() {
             <p className="mx-auto mt-2 max-w-sm text-sm text-sage">
               Register your mosque to manage prayer times, donations and events. You will become its administrator.
             </p>
-            <Link to="/mosques/new" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-forest-dark hover:bg-gold-muted">
-              <Plus size={18} /> Register a mosque
-            </Link>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link to="/mosques/find" className="inline-flex items-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-forest-dark hover:bg-gold-muted">
+                <Search size={18} /> Find my mosque
+              </Link>
+              <Link to="/mosques/new" className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-5 py-3 font-semibold text-gold hover:bg-gold/10">
+                <Plus size={18} /> Register a mosque
+              </Link>
+            </div>
           </div>
         )}
 
         {items && items.length > 0 && (
           <div>
-            <h2 className="mb-3 font-display text-xl text-gold">Your mosques</h2>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="font-display text-xl text-gold">Your mosques</h2>
+              <Link to="/mosques/find" className="text-sm text-sage hover:text-gold">Find another mosque</Link>
+            </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {items.map(({ mosque, role, status }) => (
                 <button
@@ -74,7 +102,7 @@ export default function Dashboard() {
                     {[mosque.city, mosque.country].filter(Boolean).join(', ') || 'Location not set'}
                   </p>
                   <p className="mt-3 text-xs text-sage/70 capitalize">
-                    Mosque: {mosque.status} · Membership: {status}
+                    Mosque: {mosque.status} · Membership: {status === 'pending' ? 'waiting for approval' : status}
                   </p>
                 </button>
               ))}

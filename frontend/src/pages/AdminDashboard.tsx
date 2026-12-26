@@ -112,7 +112,12 @@ export default function AdminDashboard() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             <section className="rounded-2xl border border-gold/15 bg-emerald-deep p-5">
-              <h2 className="font-display text-xl text-gold">Members by role</h2>
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl text-gold">Members by role</h2>
+                <Link to={`/mosques/${mosqueId}/members`} className="text-sm text-sage hover:text-gold">
+                  {data.members.pending > 0 ? `Manage (${data.members.pending} pending)` : 'Manage members'}
+                </Link>
+              </div>
               <div className="mt-4 space-y-3">
                 {ROLES.map(({ key, label }) => {
                   const n = data.members.by_role[key] ?? 0

@@ -64,3 +64,24 @@ export interface DashboardData {
   }
   recent_activity: ActivityItem[]
 }
+
+export type Role = MyMosque['role']
+
+export interface DirectoryMosque {
+  id: string
+  name: string
+  slug: string
+  city: string | null
+  country: string | null
+}
+
+export interface Member {
+  id: string
+  user_id: string
+  full_name: string
+  email: string
+  phone: string | null
+  role: Role
+  status: 'pending' | 'active' | 'suspended'
+  joined_at: string
+}
