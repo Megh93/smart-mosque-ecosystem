@@ -11,7 +11,6 @@ from app.db.session import get_db
 from app.models.mosque import Mosque, MosqueMember, MosqueRole
 from app.models.user import User
 from app.schemas.mosque import (
-    MemberOut,
     MosqueCreate,
     MosqueOut,
     MosqueUpdate,
@@ -110,26 +109,3 @@ def update_mosque(
     db.commit()
     db.refresh(mosque)
     return mosque
-
-
-@router.get("/{mosque_id}/members", response_model=list[MemberOut])
-def list_members(
-    ctx: TenantContext = Depends(require_roles(MosqueRole.mosque_admin)),
-    db: Session = Depends(get_db),
-):
-    members = db.scalars(
-        select(MosqueMember)
-        .where(MosqueMember.mosque_id == ctx.mosque_id)
-        .order_by(MosqueMember.joined_at)
-    ).all()
-    return [
-        MemberOut(
-            user_id=m.user_id,
-            full_name=m.user.full_name,
-            email=m.user.email,
-            role=m.role,
-            status=m.status,
-            joined_at=m.joined_at,
-        )
-        for m in members
-    ]

@@ -29,4 +29,22 @@ def describe(action: str, meta: dict | None) -> str:
         verb = "Recorded" if action.endswith("recorded") else "Voided"
         category = meta.get("category")
         return f"{verb} an expense ({category})" if category else f"{verb} an expense"
+    if action == "member.join_requested":
+        return "Requested to join the mosque"
+    if action == "member.approved":
+        role = str(meta.get("role", "member")).replace("_", " ")
+        return f"Approved a join request as {role}"
+    if action == "member.rejected":
+        return "Rejected a join request"
+    if action == "member.updated":
+        parts = []
+        if meta.get("role"):
+            parts.append("role " + str(meta["role"]).replace("_", " "))
+        if meta.get("status"):
+            parts.append("status " + str(meta["status"]))
+        return "Changed a member: " + ", ".join(parts) if parts else "Changed a member"
+    if action == "member.removed":
+        return "Removed a member"
+    if action == "member.left":
+        return "A member left the mosque"
     return action.replace(".", " ").replace("_", " ").capitalize()

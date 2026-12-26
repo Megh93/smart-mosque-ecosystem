@@ -30,3 +30,10 @@ def test_finance_actions():
     assert describe("donation.voided", {"receipt_no": "RCP-2026-000001"}) == "Voided donation RCP-2026-000001"
     assert describe("campaign.created", {"title": "Roof repair"}) == "Created campaign: Roof repair"
     assert describe("expense.recorded", {"category": "utilities"}) == "Recorded an expense (utilities)"
+
+
+def test_member_actions():
+    assert describe("member.approved", {"role": "treasurer"}) == "Approved a join request as treasurer"
+    assert describe("member.updated", {"role": "imam"}) == "Changed a member: role imam"
+    assert describe("member.updated", {"status": "suspended"}) == "Changed a member: status suspended"
+    assert describe("member.removed", {}) == "Removed a member"
