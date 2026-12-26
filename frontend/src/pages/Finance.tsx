@@ -111,7 +111,10 @@ export default function Finance() {
         <Link to="/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-sage hover:text-gold">
           <ArrowLeft size={16} /> Back
         </Link>
-        <h1 className="font-display text-3xl text-gold">Finance</h1>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="font-display text-3xl text-gold">Finance</h1>
+          <Link to={`/mosques/${mosqueId}/campaigns`} className="text-sm text-sage hover:text-gold">Campaigns</Link>
+        </div>
       </div>
 
       <ErrorBox message={error} />
@@ -213,11 +216,16 @@ export default function Finance() {
                       </div>
                       <p className={`shrink-0 text-lg font-semibold tabular-nums ${d.voided_at ? 'text-sage line-through' : ''}`}>{money(d.amount, cur)}</p>
                     </div>
-                    {d.voided_at ? (
-                      <p className="mt-2 text-xs text-red-300">Voided: {d.void_reason}</p>
-                    ) : (
-                      voidControls('donation', d.id)
-                    )}
+                    <div className="flex flex-wrap items-start gap-x-4">
+                      <Link to={`/mosques/${mosqueId}/donations/${d.id}/receipt`} className="mt-2 text-xs text-gold hover:underline">
+                        Receipt
+                      </Link>
+                      {d.voided_at ? (
+                        <p className="mt-2 text-xs text-red-300">Voided: {d.void_reason}</p>
+                      ) : (
+                        voidControls('donation', d.id)
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>

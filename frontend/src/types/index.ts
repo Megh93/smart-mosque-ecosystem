@@ -15,6 +15,7 @@ export interface Mosque {
   country: string | null
   status: 'pending' | 'verified' | 'suspended'
   time_adjustments?: Record<string, number>
+  currency?: string
 }
 
 export interface MyMosque {
@@ -140,5 +141,33 @@ export interface Expense {
   reference: string | null
   spent_at: string
   voided_at: string | null
+  void_reason: string | null
+}
+
+export interface MyDonation {
+  id: string
+  receipt_no: string
+  amount: string
+  category: string
+  method: string
+  status: string
+  donated_at: string
+  voided_at: string | null
+}
+
+export interface Receipt {
+  receipt_no: string
+  mosque_name: string
+  mosque_address: string | null
+  currency: string
+  donor_name: string
+  amount: string
+  category: string
+  method: string
+  reference: string | null
+  donated_at: string
+  campaign_title: string | null
+  recorded_by_name: string | null
+  voided: boolean
   void_reason: string | null
 }

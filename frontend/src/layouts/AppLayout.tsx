@@ -19,7 +19,7 @@ export default function AppLayout() {
   return (
     <div className="min-h-screen md:flex">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-gold/10 bg-midnight-green p-5 md:flex">
+      <aside className="hidden print:hidden w-64 shrink-0 flex-col border-r border-gold/10 bg-midnight-green p-5 md:flex">
         <div className="mb-8 flex items-center gap-2 text-gold">
           <Moon size={22} />
           <span className="font-display text-lg">Smart Mosque</span>
@@ -45,7 +45,7 @@ export default function AppLayout() {
       </main>
 
       {/* Mobile bottom navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-10 flex border-t border-gold/15 bg-midnight-green/95 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-10 flex print:hidden border-t border-gold/15 bg-midnight-green/95 backdrop-blur md:hidden">
         {items.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}

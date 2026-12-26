@@ -179,8 +179,7 @@ export default function PrayerPanel({ mosque, role }: { mosque: MyMosque['mosque
         })}
       </div>
 
-      {(role === 'mosque_admin' || role === 'imam' || role === 'treasurer') && (
-        <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3">
           {(role === 'mosque_admin' || role === 'imam') && (
             <Link
               to={`/mosques/${mosque.id}/iqamah`}
@@ -213,8 +212,19 @@ export default function PrayerPanel({ mosque, role }: { mosque: MyMosque['mosque
               Admin dashboard
             </Link>
           )}
+          <Link
+            to={`/mosques/${mosque.id}/campaigns`}
+            className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
+          >
+            Campaigns
+          </Link>
+          <Link
+            to={`/mosques/${mosque.id}/my-donations`}
+            className="inline-flex items-center gap-2 rounded-xl border border-gold/40 px-4 py-2 text-sm font-medium text-gold transition hover:bg-gold/10"
+          >
+            My donations
+          </Link>
         </div>
-      )}
 
       <p className="text-xs text-sage/70">
         Sunrise {clock(data.sunrise, tz)} · {data.calculation_method} / {data.asr_school}. {data.note}
