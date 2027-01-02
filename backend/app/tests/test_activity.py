@@ -37,3 +37,9 @@ def test_member_actions():
     assert describe("member.updated", {"role": "imam"}) == "Changed a member: role imam"
     assert describe("member.updated", {"status": "suspended"}) == "Changed a member: status suspended"
     assert describe("member.removed", {}) == "Removed a member"
+
+
+def test_event_actions():
+    assert describe("event.created", {"title": "Seerah talk"}) == "Created event: Seerah talk"
+    assert describe("event.cancelled", {"title": "Seerah talk"}) == "Cancelled event: Seerah talk"
+    assert describe("event.updated", {}) == "Updated an event"

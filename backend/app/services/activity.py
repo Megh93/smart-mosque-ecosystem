@@ -29,6 +29,10 @@ def describe(action: str, meta: dict | None) -> str:
         verb = "Recorded" if action.endswith("recorded") else "Voided"
         category = meta.get("category")
         return f"{verb} an expense ({category})" if category else f"{verb} an expense"
+    if action in ("event.created", "event.updated", "event.cancelled"):
+        verb = {"event.created": "Created", "event.updated": "Updated", "event.cancelled": "Cancelled"}[action]
+        title = meta.get("title")
+        return f"{verb} event: {title}" if title else f"{verb} an event"
     if action == "member.join_requested":
         return "Requested to join the mosque"
     if action == "member.approved":
